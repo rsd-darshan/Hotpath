@@ -9,20 +9,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317201b'/%3E%3Cpath d='M8 10v12m0-6h7m0-6v12m4 1 5-14' fill='none' stroke='%2370e59b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
   <header class="nav">
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <span class="logo">HP</span>
+        <span class="logo" aria-hidden="true">H/</span>
         <span>Hotpath</span>
         <span class="ver-pill">v1.7.0</span>
       </a>
       <nav class="nav-links">
-        <a href="#integration">1-Line Swap</a>
-        <a href="#benchmarks">Real Benchmarks</a>
-        <a href="#roi">ROI Calculator</a>
+        <a href="#integration">Integrate</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#roi">Economics</a>
         <a href="#guardrails">Guardrails</a>
         <a href="#audit">Free Shadow Audit</a>
       </nav>
@@ -35,18 +36,18 @@
 
   <main>
     <section class="hero container">
-      <div class="eyebrow"><span class="pulse-dot"></span> MIT Open Source · OpenAI (/v1/chat/completions) &amp; Anthropic (/v1/messages) Proxy</div>
-      <h1>Stop paying GPT-4o &amp; Claude to do <span>repetitive agent chores.</span></h1>
+      <div class="eyebrow"><span class="pulse-dot"></span> Open source · Self-hosted · Production-ready</div>
+      <h1>Give repetitive agent work a <span>faster path.</span></h1>
       <p class="lead">
-        Change one line (<code>base_url</code>). Hotpath watches live production traffic, compiles repetitive routing and triage steps into physically isolated <strong>~1.1 MB sub-2ms CPU mini-brains</strong>, shadow-tests them on unseen holdouts, and escalates ambiguous inputs safely back to Frontier.
+        Change one line (<code>base_url</code>). Hotpath watches live production traffic, compiles repetitive routing and triage steps into physically isolated <strong>~1.1 MB sub-2ms CPU specialists</strong>, shadow-tests them on unseen holdouts, and escalates ambiguous inputs safely back to Frontier.
       </p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#audit">Run Free 48-Hour Shadow Audit</a>
-        <a class="btn" href="https://github.com/rsd-darshan/hotpath" target="_blank" rel="noopener">View Source &amp; Benchmarks</a>
-        <a class="btn" href="https://github.com/rsd-darshan/hotpath/releases/tag/v1.7.0" target="_blank" rel="noopener">Watch 50s Walkthrough (v1.7.0)</a>
+        <a class="btn btn-primary" href="#audit">Run a shadow audit <span aria-hidden="true">→</span></a>
+        <a class="btn" href="https://github.com/rsd-darshan/hotpath" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn btn-quiet" href="https://github.com/rsd-darshan/hotpath/releases/tag/v1.7.0" target="_blank" rel="noopener">Watch 50s walkthrough</a>
       </div>
       <div class="vertical-pills">
-        <span>Built for:</span>
+        <span>Built for</span>
         <span class="v-pill">AI Customer Support &amp; Fintech Triage</span>
         <span class="v-pill">Freight &amp; Logistics Email Routing</span>
         <span class="v-pill">Real-Time Voice &amp; Clinic Receptionists</span>
@@ -126,7 +127,7 @@
       <div class="container">
         <div class="sec-head">
           <div class="sec-kicker">100% Reproducible Benchmarks</div>
-          <h2>Verified on real public human datasets (not synthetic fluff)</h2>
+          <h2>Verified on public, human-authored datasets</h2>
           <p>Every number below is reproducible locally on CPU via <code>python benchmarks/run_real_dataset_benchmark.py</code> and <code>python benchmarks/run_lora_benchmark.py</code>.</p>
         </div>
 
@@ -206,7 +207,7 @@
       <div class="container">
         <div class="sec-head">
           <div class="sec-kicker">Interactive Unit Economics</div>
-          <h2>Estimate your team's savings (including Frontier fallback)</h2>
+          <h2>Model your unit economics, fallback included</h2>
           <p>Conservative net calculation accounting for escalated edge-case traffic that stays on GPT-4o or Claude.</p>
         </div>
 
@@ -267,7 +268,7 @@
       <div class="container">
         <div class="sec-head">
           <div class="sec-kicker">Built for Production Skeptics</div>
-          <h2>Every guardrail a CTO asks for before touching live traffic</h2>
+          <h2>Guardrails for live production traffic</h2>
         </div>
 
         <div class="features-grid">
@@ -303,7 +304,7 @@
       <div class="container">
         <div class="cta-panel">
           <div class="sec-kicker">Zero Production Risk · Zero Data Leaving Your VPC</div>
-          <h2>Run a Free 48-Hour Offline Shadow Audit on Your Own Traces</h2>
+          <h2>Prove the fast path on your own traces</h2>
           <p>
             Drop 300–2,000 anonymized rows from your OpenAI, Anthropic, Helicone, or LangSmith logs into Hotpath locally and get an executive HTML report with exact parity, confusion matrix, Pareto threshold slider, and dollar savings in under 60 seconds.
           </p>
