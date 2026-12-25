@@ -9,21 +9,21 @@ let _activeSnip = "openai";
 const TOUR_STEPS = [
   {
     target: "sec-hero",
-    title: "1. What Hotpath Does (In Plain English)",
-    body: "Think of GPT-4o or Claude like a $500/hr master chef. Companies waste 75-85% of their AI bill asking that master chef to repeat boring sorting and routing chores 50,000 times a day. Hotpath plugs in with 1 line (base_url) and automatically compiles repetitive steps into tiny 1ms specialist mini-brains.",
+    title: "1. Meet the fast path",
+    body: "Point your existing OpenAI or Anthropic client at Hotpath. It observes repetitive production steps and compiles isolated specialists that handle routine traffic locally while uncertain requests continue to the frontier model.",
     tip: "Zero SDK rewrite: works with OpenAI (/v1/chat/completions + SSE), Anthropic (/v1/messages), and exports Prometheus /metrics.",
     actionLabel: "Load 3 Live Workloads",
     actionFn: () => document.getElementById("btn-demo").click(),
   },
   {
     target: "sec-kpis",
-    title: "2. Live Cost Savings & Speedup",
+    title: "2. Follow live performance",
     body: "Once Hotpath verifies a specialist cartridge on unseen holdout traces (>=96% confident parity), live routine traffic shifts automatically from ~800ms Frontier calls down to <2ms CPU mini-brains — cutting spend 70-85% while logging real outputs.",
     tip: "Look at Live Post-Compile Savings & Safe Escalations right above.",
   },
   {
     target: "sec-playground",
-    title: "3. Try the Smart Bouncer (Routine vs. Weird Edge Cases)",
+    title: "3. Test the Smart Bouncer",
     body: "Routine requests hit an isolated mini-brain in ~2ms (even returning validated JSON!). Whenever a weird input or pinned high-risk label shows up, Hotpath's Smart Bouncer refuses to guess and hands it straight back to GPT/Claude.",
     tip: "Try clicking 'Freight: Detention claim' (JSON mode) then 'Tricky OOD: Maritime law'!",
     actionLabel: "Test OOD Escalation Now",
@@ -36,7 +36,7 @@ const TOUR_STEPS = [
   },
   {
     target: "sec-skills",
-    title: "4. Per-Skill Guardrails, Drift Protection & 1-Click Rollback",
+    title: "4. Inspect per-skill guardrails",
     body: "Each cartridge has its own confidence slider, optional 'Always-Escalate' high-risk label pin, Confusion Matrix inspector, prompt-hash drift auto-invalidation, and instant version rollback (v2 -> v1).",
     tip: "Click 'Simulate Prompt Drift' in the top bar anytime to watch the guard invalidate a stale cartridge live.",
     actionLabel: "Trigger Drift Guard Live",
@@ -47,7 +47,7 @@ const TOUR_STEPS = [
   },
   {
     target: "sec-audit",
-    title: "5. Test Your Own Logs + Live Pareto Threshold Slider",
+    title: "5. Audit your own traces",
     body: "Want proof on YOUR own data? Drop an anonymized JSONL/CSV file right into the Shadow Audit Studio, drag the Confidence Pareto Slider (0.50 -> 0.98) to see Offload % vs. Accuracy vs. Monthly $ Saved in real time, and download a standalone executive HTML report.",
     tip: "Runs strictly offline on a 75/25 holdout split without touching live users.",
     actionLabel: "Load Sample Freight Audit",
@@ -60,7 +60,7 @@ const TOUR_STEPS = [
   },
   {
     target: "sec-roi",
-    title: "6. Estimate Your Annual Dollar Savings",
+    title: "6. Model your unit economics",
     body: "Drag the sliders in the ROI Calculator to match your monthly agent call volume and current frontier model. Every number includes fallback traffic so the math stays conservative and real.",
     tip: "Reopen this guide anytime by clicking 'Interactive Tour' in the top bar.",
   },
@@ -971,7 +971,7 @@ document.getElementById("btn-demo").addEventListener("click", async () => {
     showToast(`Demo bootstrap failed: ${err.message}`);
   } finally {
     btn.disabled = false;
-    btn.textContent = "Load 3-Workload Live Demo";
+    btn.textContent = "Load demo";
   }
 });
 
@@ -987,7 +987,7 @@ document.getElementById("btn-stream-batch").addEventListener("click", async () =
     showToast(err.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = "Simulate 20 Live Calls";
+    btn.textContent = "Simulate 20 Calls";
   }
 });
 
@@ -1102,6 +1102,33 @@ document.getElementById("btn-export-csv").addEventListener("click", () => downlo
 
 ["roi-calls", "roi-pct", "roi-model"].forEach((id) => {
   document.getElementById(id).addEventListener("input", updateROI);
+});
+
+const sectionLinks = Array.from(document.querySelectorAll(".subnav-link"));
+const sectionObserver = new IntersectionObserver((entries) => {
+  const visible = entries
+    .filter((entry) => entry.isIntersecting)
+    .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+  if (!visible) return;
+  sectionLinks.forEach((link) => {
+    const active = link.getAttribute("href") === `#${visible.target.id}`;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}, { rootMargin: "-20% 0px -68%", threshold: [0, 0.1, 0.4] });
+
+sectionLinks.forEach((link) => {
+  const section = document.querySelector(link.getAttribute("href"));
+  if (section) sectionObserver.observe(section);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  clearTourHighlights();
+  ["tour-backdrop", "trace-modal", "report-modal", "docs-modal"].forEach((id) => {
+    document.getElementById(id).style.display = "none";
+  });
 });
 
 renderHeroSnippet();

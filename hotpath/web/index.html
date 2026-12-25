@@ -14,17 +14,17 @@
   <div class="wrap">
     <header class="topbar">
       <div class="brand">
-        <div class="logo-badge">HP</div>
+        <div class="logo-badge" aria-hidden="true"><span>H</span></div>
         <div>
           <h1>Hotpath <span class="ver-tag">v1.7</span></h1>
-          <div class="sub">OpenAI (/v1/chat/completions + SSE) · Anthropic (/v1/messages) · Prometheus (/metrics)</div>
+          <div class="sub">JIT agent control plane</div>
         </div>
       </div>
       <div class="actions">
-        <span class="pill-live"><span class="dot"></span> Proxy Ready</span>
+        <span class="pill-live"><span class="dot"></span> Proxy ready</span>
         <button id="btn-tour" class="btn-tour">Guided Tour</button>
         <button id="btn-api-docs" class="btn-ghost">API &amp; CLI</button>
-        <button id="btn-demo" class="btn-primary">Load 3-Workload Demo</button>
+        <button id="btn-demo" class="btn-primary">Load demo</button>
         <button id="btn-stream-batch">Simulate 20 Calls</button>
         <button id="btn-drift" class="btn-warn">Simulate Drift</button>
         <button id="btn-reset" class="btn-ghost">Reset</button>
@@ -46,12 +46,13 @@
 
     <section id="sec-hero" class="hero">
       <div class="hero-copy">
-        <h2>Stop paying GPT/Claude $500/hr to do repetitive chores.</h2>
+        <div class="eyebrow"><span class="eyebrow-mark"></span> OpenAI · Anthropic · Prometheus</div>
+        <h2>Turn repetitive LLM calls into a <span>fast path.</span></h2>
         <p>
-          Hotpath sits in front of your frontier LLM API. It detects repetitive high-spend steps, compiles each
-          into a physically isolated sub-2ms mini-brain (safe <code>weights_only=True</code> tensors), shadow-tests
-          strictly on unseen holdouts, pins high-risk labels to always escalate, and falls back to GPT/Claude automatically.
+          Hotpath detects repetitive production workflows, compiles each into a physically isolated sub-2ms
+          specialist, verifies it against unseen holdouts, and safely escalates uncertain traffic to GPT or Claude.
         </p>
+        <div class="hero-proof"><span>Drop-in proxy</span><span>Safe <code>weights_only=True</code></span><span>Automatic fallback</span></div>
       </div>
       <div class="snippet-wrap">
         <div class="snippet-tabs">
@@ -90,7 +91,7 @@
     <section id="sec-charts" class="section">
       <div class="section-head">
         <div>
-          <h3>Live Performance Telemetry</h3>
+          <h3>Live performance</h3>
           <div class="sub">Real-time latency speedup and traffic routing split across compiled cartridges.</div>
         </div>
       </div>
@@ -127,7 +128,7 @@
     <section id="sec-playground" class="section">
       <div class="section-head">
         <div>
-          <h3>Test the Smart Bouncer (Live Playground)</h3>
+          <h3>Smart Bouncer playground</h3>
           <div class="sub">Test routine classification, structured JSON extraction, high-risk pins, or OOD safety escalation live.</div>
         </div>
         <label class="toggle-wrap">
@@ -155,7 +156,7 @@
     <section id="sec-hotpaths" class="section">
       <div class="section-head">
         <div>
-          <h3>Auto-Detected Hotpaths (High-Spend Repetitive Workflows)</h3>
+          <h3>Detected hotpaths</h3>
           <div class="sub">Hotpath watches live proxy traffic and ranks repetitive steps by projected monthly savings.</div>
         </div>
       </div>
@@ -167,7 +168,7 @@
     <section id="sec-skills" class="section">
       <div class="section-head">
         <div>
-          <h3>Compiled Specialist Cartridges (Isolated · Versioned · Portable)</h3>
+          <h3>Specialist cartridges</h3>
           <div class="sub">Tune per-skill confidence thresholds, pin high-risk labels, inspect confusion matrices, roll back, or export/import signed <code>.hotpath.zip</code> bundles.</div>
         </div>
         <label class="btn-sm file-btn">
@@ -183,7 +184,7 @@
     <section id="sec-audit" class="section">
       <div class="section-head">
         <div>
-          <h3>Instant 48-Hour Shadow Audit Studio (Test Your Own Logs!)</h3>
+          <h3>Shadow audit studio</h3>
           <div class="sub">Drop anonymized JSONL/CSV traces (supports plain <code>input/output</code>, OpenAI <code>messages</code>, Helicone, &amp; LangSmith formats) — compile on 75%, verify on unseen 25% holdout, drag the <strong>Pareto Slider</strong>, and download an executive HTML report.</div>
         </div>
         <div class="actions">
@@ -226,7 +227,7 @@
     <section id="sec-roi" class="section">
       <div class="section-head">
         <div>
-          <h3>Interactive ROI Calculator (See Your Own Savings)</h3>
+          <h3>ROI calculator</h3>
           <div class="sub">Estimate what Hotpath saves your team per month and per year (including frontier fallback traffic).</div>
         </div>
       </div>
@@ -269,7 +270,7 @@
     <section id="sec-traces" class="section">
       <div class="section-head">
         <div>
-          <h3>Recent Live Traffic &amp; Routing Decisions</h3>
+          <h3>Routing decisions</h3>
           <div class="sub">Shows actual predicted specialist &amp; frontier outputs. Filter by route type, inspect any row, or export audit trails.</div>
         </div>
         <div class="actions">
