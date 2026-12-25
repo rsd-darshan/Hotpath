@@ -138,7 +138,7 @@
       </div>
       <div class="playground-grid">
         <div>
-          <textarea id="pg-input" placeholder="Paste a support ticket, freight email, dental caller utterance, or something totally off-topic..."></textarea>
+          <textarea id="pg-input" aria-label="Message to route" placeholder="Paste a support ticket, freight email, dental caller utterance, or something totally off-topic..."></textarea>
           <div class="presets">
             <button class="preset-btn" data-msg="Where is my package for order #48192? Tracking hasn't updated since Monday.">Support: Where's my order?</button>
             <button class="preset-btn" data-msg="Driver waited 4.5 hours past appointment at Chicago dock on load #78312, requesting $225 detention pay.">Freight: Detention claim</button>
@@ -147,7 +147,7 @@
           </div>
           <button id="btn-test-route" class="btn-primary">Route Through Smart Bouncer</button>
         </div>
-        <div id="pg-verdict" class="verdict-box">
+        <div id="pg-verdict" class="verdict-box" aria-live="polite">
           <div class="empty">Load the 3-workload demo above, then click any preset or type a message to test live routing.</div>
         </div>
       </div>
@@ -200,15 +200,15 @@
       <div class="audit-grid">
         <div>
           <div class="audit-meta-row" style="grid-template-columns:1.2fr 0.6fr 0.8fr 0.8fr;">
-            <input type="text" id="audit-name" value="Custom Agent Workflow" placeholder="Workflow name" />
-            <select id="audit-format">
+            <input type="text" id="audit-name" aria-label="Workflow name" value="Custom Agent Workflow" placeholder="Workflow name" />
+            <select id="audit-format" aria-label="Trace format">
               <option value="jsonl" selected>JSONL</option>
               <option value="csv">CSV</option>
             </select>
             <input type="number" id="audit-calls" value="500000" min="1000" step="50000" title="Monthly calls" placeholder="Monthly calls" />
             <input type="number" id="audit-cost100k" value="234" min="1" step="10" title="Frontier USD per 100k calls" placeholder="$/100k" />
           </div>
-          <textarea id="audit-content" style="min-height:135px;font-family:var(--mono);font-size:12px;" placeholder='{"input": "Where is my order #10293?", "output": "WISMO_TRACKING"}&#10;{"input": "Need a refund for broken mug", "output": "REFUND_REQUEST"}'></textarea>
+          <textarea id="audit-content" aria-label="Anonymized traces to audit" style="min-height:135px;font-family:var(--mono);font-size:12px;" placeholder='{"input": "Where is my order #10293?", "output": "WISMO_TRACKING"}&#10;{"input": "Need a refund for broken mug", "output": "REFUND_REQUEST"}'></textarea>
           <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;">
             <span id="pii-badge" class="badge badge-live">Client-Side Privacy: 0 PII detected</span>
             <button id="btn-redact-pii" class="btn-sm">Redact PII Locally (Browser-Only)</button>
@@ -234,15 +234,15 @@
       <div class="roi-grid">
         <div class="roi-controls">
           <div class="slider-row">
-            <div class="slider-label"><span>Monthly Agent LLM Calls</span><strong id="roi-calls-val" class="mono">1,000,000</strong></div>
+            <div class="slider-label"><label for="roi-calls">Monthly Agent LLM Calls</label><strong id="roi-calls-val" class="mono">1,000,000</strong></div>
             <input type="range" id="roi-calls" min="100000" max="5000000" step="100000" value="1000000" />
           </div>
           <div class="slider-row">
-            <div class="slider-label"><span>% Repetitive Offloadable Steps</span><strong id="roi-pct-val" class="mono">78%</strong></div>
+            <div class="slider-label"><label for="roi-pct">% Repetitive Offloadable Steps</label><strong id="roi-pct-val" class="mono">78%</strong></div>
             <input type="range" id="roi-pct" min="40" max="92" step="2" value="78" />
           </div>
           <div class="slider-row">
-            <div class="slider-label"><span>Current Frontier Model</span></div>
+            <div class="slider-label"><label for="roi-model">Current Frontier Model</label></div>
             <select id="roi-model">
               <option value="2.34">Claude Sonnet (~$234 / 100k steps)</option>
               <option value="1.48" selected>GPT-4o (~$148 / 100k steps)</option>
