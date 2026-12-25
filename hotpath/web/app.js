@@ -542,6 +542,8 @@ async function openSkillReport(skillId) {
   }
 }
 
+let playgroundRequestId = 0;
+
 async function runPlayground() {
   const input = document.getElementById("pg-input").value.trim();
   const jsonMode = document.getElementById("pg-json-mode").checked;
@@ -549,13 +551,17 @@ async function runPlayground() {
     showToast("Type or select a sample message first.");
     return;
   }
+  const requestId = ++playgroundRequestId;
+  const box = document.getElementById("pg-verdict");
+  box.textContent = "Checking the routing decision…";
+  box.setAttribute("aria-busy", "true");
   try {
     const d = await apiJson("/api/playground", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ user_input: input, json_mode: jsonMode }),
     });
-    const box = document.getElementById("pg-verdict");
+    if (requestId !== playgroundRequestId) return;
     const isSpec = d.action === "serve_specialist";
     const routeLabel = d.action === "no_skill" ? "No eligible specialist" : "Would escalate to frontier";
     const badge = isSpec
@@ -624,6 +630,7 @@ async function runPlayground() {
     if (isSpec) {
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
+          if (requestId !== playgroundRequestId) return;
           const sb = document.getElementById("race-spec-bar");
           const fb = document.getElementById("race-front-bar");
           if (sb) sb.style.width = "100%";
@@ -632,7 +639,11 @@ async function runPlayground() {
       });
     }
   } catch (err) {
-    showToast(`Playground error: ${err.message}`);
+    if (requestId === playgroundRequestId) {
+      box.textContent = `Playground error: ${err.message}`;
+    }
+  } finally {
+    if (requestId === playgroundRequestId) box.removeAttribute("aria-busy");
   }
 }
 
