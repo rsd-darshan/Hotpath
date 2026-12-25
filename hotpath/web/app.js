@@ -557,13 +557,14 @@ async function runPlayground() {
     });
     const box = document.getElementById("pg-verdict");
     const isSpec = d.action === "serve_specialist";
+    const routeLabel = d.action === "no_skill" ? "No eligible specialist" : "Would escalate to frontier";
     const badge = isSpec
       ? `<span class="badge badge-live">SERVED BY MINI-BRAIN (${d.latency_ms}ms · -98% cost)</span>`
-      : `<span class="badge badge-escalated">ESCALATED SAFELY TO FRONTIER</span>`;
+      : `<span class="badge badge-escalated">${routeLabel}</span>`;
 
     const displayOut = isSpec
       ? (d.structured_json ? JSON.stringify(d.structured_json, null, 2) : d.output)
-      : "Handed back to GPT/Claude — specialist refused to guess";
+      : "A live proxy request would continue to its configured provider. The playground only tests the routing decision.";
 
     const wireHdrs = d.wire_headers
       ? `<div class="mono" style="font-size:11px;color:#7dd3fc;background:#050911;padding:6px 8px;border-radius:6px;">${
